@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLenis } from "lenis/react";
+import { InlineMath } from "react-katex";
+import "katex/dist/katex.min.css";
 
 type Question = {
   text: string;
@@ -33,7 +35,7 @@ function generateQuestion(): Question {
 
     const answerValue = simplifiedNumerator / simplifiedDenominator;
     return {
-      text: `${firstNumber}/${denominatorOne} × ${secondNumber}/${denominatorTwo}`,
+      text: `\\frac{${firstNumber}}{${denominatorOne}} \\times \\frac{${secondNumber}}{${denominatorTwo}}`,
       answerValue,
     };
   }
@@ -45,7 +47,7 @@ function generateQuestion(): Question {
   const secondNumber = allowNegative && Math.random() > 0.5 ? -numberTwo : numberTwo;
 
   return {
-    text: `${firstNumber} × ${secondNumber}`,
+    text: `${firstNumber} \\times ${secondNumber}`,
     answerValue: firstNumber * secondNumber,
   };
 }
@@ -173,7 +175,7 @@ export function QuizSection() {
               <form onSubmit={handleSubmit}>
                 <div className="mb-6">
                   <label htmlFor="quiz-answer" className="mb-3 block font-serif text-xl italic text-white/90">
-                    What is {question.text}?
+                    What is <InlineMath math={question.text} />?
                   </label>
                   <input
                     id="quiz-answer"
